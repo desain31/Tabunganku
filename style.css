@@ -54,7 +54,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
     flex-wrap: wrap;
     gap: 10px;
 }
@@ -76,6 +76,26 @@ header p {
     color: var(--text-color);
     cursor: pointer;
     font-weight: 600;
+}
+
+/* Month Filter Section */
+.month-filter-section {
+    margin-bottom: 20px;
+    background: var(--item-bg);
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.month-filter-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.month-filter-wrapper select {
+    max-width: 250px;
 }
 
 /* Summary Cards */
@@ -135,6 +155,11 @@ header p {
     position: relative;
 }
 
+.goal-card.completed {
+    border: 2px solid #f1c40f;
+    background: rgba(241, 196, 15, 0.05);
+}
+
 .goal-header {
     display: flex;
     justify-content: space-between;
@@ -145,6 +170,17 @@ header p {
 .goal-title {
     font-weight: bold;
     font-size: 1rem;
+}
+
+.goal-badge-done {
+    display: inline-block;
+    background-color: #27ae60;
+    color: white;
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-top: 4px;
 }
 
 .goal-delete-btn {
@@ -174,6 +210,10 @@ header p {
     background-color: var(--success-color);
     width: 0%;
     transition: width 0.5s ease;
+}
+
+.progress-bar-fill.completed {
+    background-color: #f1c40f;
 }
 
 .goal-percentage-text {
@@ -369,7 +409,7 @@ input:focus, select:focus {
     }
 }
 
-/* Styling Khusus Cetak Nota / PDF */
+/* Print Area (Hidden in Web Screen) */
 #print-receipt-area {
     display: none;
 }

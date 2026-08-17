@@ -3,22 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tabungan Harian Pro</title>
+    <title>Tabunganku - Tabungan Harian Pro</title>
+    <link rel="icon" href="https://fav.farm/💰">
     <link rel="stylesheet" href="style.css">
-    <!-- Chart.js & html2pdf CDN -->
+    <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
     <div class="container" id="app-container">
         <!-- Header & Dark Mode Toggle -->
         <header>
             <div class="header-title">
-                <h1>💰 Tabungan Harian </h1>
+                <h1>💰 Tabunganku Pro</h1>
                 <p>Kelola keuangan, target tabungan, dan analisis transaksimu</p>
             </div>
             <button id="theme-toggle" class="btn-theme" title="Ubah Tema">🌙 Mode Gelap</button>
         </header>
+
+        <!-- Filter Periode Bulan -->
+        <section class="month-filter-section">
+            <div class="month-filter-wrapper">
+                <label for="filter-bulan-select"><strong>🗓️ Periode Laporan Bulan:</strong></label>
+                <select id="filter-bulan-select">
+                    <!-- Opsi bulan diisi secara dinamis -->
+                </select>
+            </div>
+        </section>
 
         <!-- Summary Cards -->
         <div class="summary-grid">
@@ -39,7 +49,7 @@
         <!-- Target Tabungan (Multiple Saving Goals) -->
         <section class="goal-section">
             <div class="section-header">
-                <h2>🎯 Daftar Target Tabungan (Saving Goals)</h2>
+                <h2>🎯 Target Tabungan (Saving Goals)</h2>
                 <button id="btn-add-goal" class="btn-secondary">+ Tambah Target Baru</button>
             </div>
             <div id="goals-container" class="goals-grid">
@@ -52,6 +62,10 @@
             <section class="form-section">
                 <h2>Tambah Transaksi</h2>
                 <form id="transaction-form">
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Transaksi</label>
+                        <input type="date" id="tanggal" required>
+                    </div>
                     <div class="form-group">
                         <label for="keterangan">Keterangan</label>
                         <input type="text" id="keterangan" placeholder="Contoh: Sisih gaji, Beli Kopi" required>
