@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabungan Harian Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js & html2pdf CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container" id="app-container">
+        <!-- Header & Dark Mode Toggle -->
+        <header>
+            <div class="header-title">
+                <h1>💰 Tabungan Harian </h1>
+                <p>Kelola keuangan, target tabungan, dan analisis transaksimu</p>
+            </div>
+            <button id="theme-toggle" class="btn-theme" title="Ubah Tema">🌙 Mode Gelap</button>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="summary-grid">
+            <div class="card saldo">
+                <h3>Total Saldo Utama</h3>
+                <p id="total-saldo">Rp 0</p>
+            </div>
+            <div class="card pemasukan">
+                <h3>Total Pemasukan</h3>
+                <p id="total-pemasukan">Rp 0</p>
+            </div>
+            <div class="card pengeluaran">
+                <h3>Total Pengeluaran</h3>
+                <p id="total-pengeluaran">Rp 0</p>
+            </div>
+        </div>
+
+        <!-- Target Tabungan (Multiple Saving Goals) -->
+        <section class="goal-section">
+            <div class="section-header">
+                <h2>🎯 Daftar Target Tabungan (Saving Goals)</h2>
+                <button id="btn-add-goal" class="btn-secondary">+ Tambah Target Baru</button>
+            </div>
+            <div id="goals-container" class="goals-grid">
+                <!-- List target tabungan akan dimuat dinamis -->
+            </div>
+        </section>
+
+        <!-- Form Input Transaksi & Form Goal -->
+        <div class="main-grid">
+            <section class="form-section">
+                <h2>Tambah Transaksi</h2>
+                <form id="transaction-form">
+                    <div class="form-group">
+                        <label for="keterangan">Keterangan</label>
+                        <input type="text" id="keterangan" placeholder="Contoh: Sisih gaji, Beli Kopi" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jumlah">Jumlah (Rp)</label>
+                        <input type="text" id="jumlah" placeholder="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tipe">Tipe Transaksi</label>
+                        <select id="tipe" required>
+                            <option value="pemasukan">Pemasukan (+)</option>
+                            <option value="pengeluaran">Pengeluaran (-)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="kategori">Kategori</label>
+                        <select id="kategori" required>
+                            <!-- Pilihan kategori diisi dinamis oleh JS -->
+                        </select>
+                    </div>
+                    <!-- Pilihan Target Tabungan -->
+                    <div class="form-group" id="goal-allocation-group">
+                        <label for="target-alokasi">Dialokasikan ke Target Tabungan?</label>
+                        <select id="target-alokasi">
+                            <option value="none">-- Tidak Alokasikan (Kas Umum) --</option>
+                            <!-- Pilihan target dimasukkan dinamis -->
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit">Simpan Transaksi</button>
+                </form>
+            </section>
+
+            <!-- Visualisasi Grafik -->
+            <section class="chart-section">
+                <h2>📊 Ringkasan Keuangan</h2>
+                <div class="chart-container">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </section>
+        </div>
+
+        <!-- Filter & Search Section -->
+        <section class="filter-section">
+            <h2>🔍 Filter & Pencarian</h2>
+            <div class="filter-grid">
+                <input type="text" id="search-input" placeholder="Cari keterangan...">
+                <select id="filter-tipe">
+                    <option value="semua">Semua Tipe</option>
+                    <option value="pemasukan">Pemasukan</option>
+                    <option value="pengeluaran">Pengeluaran</option>
+                </select>
+                <select id="filter-kategori">
+                    <option value="semua">Semua Kategori</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Export & Backup Actions -->
+        <div class="action-buttons">
+            <button id="btn-export-pdf" class="btn-action btn-pdf">📄 Download Nota PDF</button>
+            <button id="btn-export-json" class="btn-action btn-json">💾 Backup Data (JSON)</button>
+            <label for="import-json-file" class="btn-action btn-import">📥 Restore Data</label>
+            <input type="file" id="import-json-file" accept=".json" style="display: none;">
+        </div>
+
+        <!-- Riwayat Transaksi -->
+        <section class="history-section">
+            <h2>Riwayat Transaksi</h2>
+            <ul id="transaction-list" class="transaction-list">
+                <!-- Data transaksi akan muncul di sini -->
+            </ul>
+        </section>
+    </div>
+
+    <!-- Modal Form Saving Goal Baru -->
+    <div id="goal-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="goal-modal-title">Target Tabungan Baru</h3>
+            <div class="form-group">
+                <label for="goal-nama-input">Nama Target Tabungan</label>
+                <input type="text" id="goal-nama-input" placeholder="Contoh: Beli Laptop Baru">
+            </div>
+            <div class="form-group">
+                <label for="goal-target-input">Target Nominal (Rp)</label>
+                <input type="text" id="goal-target-input" placeholder="0">
+            </div>
+            <div class="modal-actions">
+                <button id="btn-save-goal" class="btn-submit">Simpan Target</button>
+                <button id="btn-close-goal-modal" class="btn-secondary">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus Transaksi -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <h3>Konfirmasi Hapus</h3>
+            <p>Apakah Anda yakin ingin menghapus transaksi ini?</p>
+            <div class="modal-actions">
+                <button id="btn-confirm-delete" class="btn-danger">Hapus</button>
+                <button id="btn-cancel-delete" class="btn-secondary">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Area Cetak Nota (Hanya Muncul Saat Print / PDF) -->
+    <div id="print-receipt-area"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
